@@ -25,6 +25,25 @@ async function run() {
   try {
     // Connect the client to the server	(optional starting in v4.7)
     await client.connect();
+
+    const gardenerCollection = client.db("gardenCommunity").collection("gardeners");
+
+
+    app.get("/gardeners",async(req,res)=>{
+         const result = await gardenerCollection.find().toArray();
+         res.send(result);
+    })
+
+    app.get("/gardeners/active", async (req, res) => {
+    const gardenerCollection = client.db("gardenCommunity").collection("gardeners");
+    const result = await gardenerCollection.find({ status: "active" }).limit(6).toArray();
+    res.send(result);
+    })
+
+
+
+
+
     // Send a ping to confirm a successful connection
     await client.db("admin").command({ ping: 1 });
     console.log("Pinged your deployment. You successfully connected to MongoDB!");
