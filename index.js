@@ -3,7 +3,6 @@ const express = require("express");
 const cors = require("cors");
 const { MongoClient, ServerApiVersion, ObjectId } = require("mongodb");
 const app = express();
-
 const port = process.env.PORT || 3000;
 
 // middleware
@@ -106,6 +105,20 @@ app.get("/tips/difficulty", async (req, res) => {
   );
 
   res.send(result);
+});
+
+
+app.patch('/tips/like/:id', async (req, res) => {
+  const id = req.params.id;
+  try {
+    const result = await tipsCollection.updateOne(
+      { _id: new ObjectId(id) },
+      { $inc: { totalLiked: 0 } }
+    );
+    res.send(result);
+  } catch (error) {
+    res.status(500).send({ error: 'Failed to update like count' });
+  }
 });
 
 
