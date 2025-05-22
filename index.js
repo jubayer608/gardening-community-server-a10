@@ -48,13 +48,6 @@ async function run() {
       res.send(result);
     });
 
-//      app.get("/tips", async (req, res) => {
-//   const difficulty = req.query.difficulty;
-//   const query = difficulty ? { difficulty } : {};
-//   const result = await tipsCollection.find(query).toArray();
-//   res.send(result);
-// });
-
     app.get("/tips/by-user", async (req, res) => {
       const email = req.query.email;
       const result = await tipsCollection.find({ email }).toArray();
