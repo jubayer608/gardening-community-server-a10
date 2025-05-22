@@ -48,6 +48,13 @@ async function run() {
       res.send(result);
     });
 
+//      app.get("/tips", async (req, res) => {
+//   const difficulty = req.query.difficulty;
+//   const query = difficulty ? { difficulty } : {};
+//   const result = await tipsCollection.find(query).toArray();
+//   res.send(result);
+// });
+
     app.get("/tips/by-user", async (req, res) => {
       const email = req.query.email;
       const result = await tipsCollection.find({ email }).toArray();
@@ -61,13 +68,7 @@ async function run() {
       res.send(result);
     });
 
-    app.get("/tips/difficulty", async (req, res) => {
-      const difficulty = req.query.difficulty;
-      const query = difficulty ? { difficulty } : {};
-      const result = await tipsCollection.find(query).toArray();
-      res.send(result);
-    });
-
+   
     app.post("/tips", async (req, res) => {
       const tip = req.body;
       const result = await tipsCollection.insertOne(tip);
@@ -100,15 +101,12 @@ async function run() {
 
     app.patch("/tips/like/:id", async (req, res) => {
       const id = req.params.id;
-      try {
         const result = await tipsCollection.updateOne(
           { _id: new ObjectId(id) },
-          { $inc: { totalLiked: 1 } }
+          { $inc: { totalLiked: 0 } }
         );
         res.send(result);
-      } catch (error) {
-        res.status(500).send({ error: "Failed to update like count" });
-      }
+      
     });
 
     app.delete("/tips/:id", async (req, res) => {
