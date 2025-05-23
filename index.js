@@ -52,7 +52,7 @@ async function run() {
       const email = req.query.email;
       const result = await tipsCollection.find({ email }).toArray();
       res.send(result);
-    });
+    }); 
 
     app.get("/tips/:id", async (req, res) => {
       const id = req.params.id;
@@ -96,7 +96,7 @@ async function run() {
       const id = req.params.id;
         const result = await tipsCollection.updateOne(
           { _id: new ObjectId(id) },
-          { $inc: { totalLiked: 0 } }
+          { $inc: { totalLiked: 1 } }
         );
         res.send(result);
       
